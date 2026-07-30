@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoLens AI — Understand Energy. Reduce Waste.</title>
+  <meta name="description" content="EcoLens AI is a student-built energy conservation platform that helps households understand usage, reduce waste, and explore smarter savings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#hero"><span class="brand-mark">◐</span> EcoLens AI</a>
+    <nav aria-label="Primary navigation">
+      <a href="#why">Why</a><a href="#process">How it works</a><a href="#app">App</a><a href="#features">Features</a><a href="#team">Team</a>
+    </nav>
+    <a class="nav-cta" href="#app">Launch app</a>
+  </header>
+
+  <main>
+    <section id="hero" class="hero section-bleed">
+      <div class="orbital-field" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow">School innovation project • Energy intelligence</p>
+        <h1>Understand Energy. Reduce Waste. Build a Smarter Future.</h1>
+        <p class="hero-lede">EcoLens AI helps people understand how much electricity they use, where it is wasted, and how simple changes can reduce costs and environmental impact.</p>
+        <div class="cta-row"><a class="btn primary" href="#features">Explore Features</a><a class="btn secondary" href="#team">Meet the Team</a></div>
+      </div>
+      <div class="earth-system reveal" aria-label="Animated smart home and Earth energy visual">
+        <div class="earth"><div class="continent c1"></div><div class="continent c2"></div><div class="continent c3"></div></div>
+        <div class="home-node"><span></span><strong>Smart Home</strong><small>live usage insight</small></div>
+        <svg class="energy-lines" viewBox="0 0 520 420" aria-hidden="true"><path d="M110 255 C190 120 315 90 405 170"/><path d="M135 300 C255 345 360 315 440 245"/><path d="M235 110 C270 205 265 275 195 350"/></svg>
+      </div>
+    </section>
+
+    <section id="why" class="why section-pad">
+      <div class="home-illustration reveal"><div class="house"><div class="roof"></div><div class="window"></div><div class="door"></div></div><div class="appliances"><span>AC</span><span>TV</span><span>Fridge</span><span>Washer</span></div></div>
+      <div class="section-copy reveal"><p class="eyebrow">Why EcoLens AI exists</p><h2>Electricity waste is often invisible until someone makes it understandable.</h2><p>Many people unknowingly waste electricity every day because they do not know how much power everyday appliances consume. EcoLens AI was inspired by a simple idea: make energy conservation easier to understand using technology, not complicated technical information.</p><p class="callout">Awareness is the first step towards meaningful change.</p></div>
+    </section>
+
+    <section id="process" class="process section-pad">
+      <div class="center reveal"><p class="eyebrow">How it works</p><h2>A continuous journey from curiosity to savings.</h2></div>
+      <div class="timeline">
+        <article class="step reveal"><b>01</b><h3>Scan</h3><p>Users upload a picture of an appliance.</p></article>
+        <article class="step reveal"><b>02</b><h3>Analyse</h3><p>The AI identifies the appliance and estimates its power consumption.</p></article>
+        <article class="step reveal"><b>03</b><h3>Understand</h3><p>Electricity usage, monthly cost, and standby losses are explained in simple language.</p></article>
+        <article class="step reveal"><b>04</b><h3>Improve</h3><p>Users receive personalised recommendations to reduce electricity usage.</p></article>
+        <article class="step reveal"><b>05</b><h3>Save</h3><p>The platform estimates long-term savings, environmental benefits, and solar potential.</p></article>
+      </div>
+    </section>
+
+
+
+    <section id="app" class="app-shell section-pad">
+      <div class="center reveal"><p class="eyebrow">Use the app</p><h2>Try the complete EcoLens AI prototype.</h2><p>Upload an appliance photo or choose a common device, then estimate cost, standby waste, carbon impact, solar potential, and savings — all in one interactive workspace.</p></div>
+      <div class="app-grid reveal">
+        <aside class="app-panel controls">
+          <label>Appliance photo <input id="photoInput" type="file" accept="image/*"></label>
+          <div id="photoPreview" class="photo-preview"><span>Upload preview</span></div>
+          <label>Appliance
+            <select id="applianceSelect"></select>
+          </label>
+          <div class="two-col">
+            <label>Hours / day <input id="hoursInput" type="number" min="0" max="24" step="0.5" value="6"></label>
+            <label>Rate / kWh (₹) <input id="rateInput" type="number" min="1" step="0.5" value="8"></label>
+          </div>
+          <div class="two-col">
+            <label>Standby watts <input id="standbyInput" type="number" min="0" step="1" value="4"></label>
+            <label>Monthly bill (₹) <input id="billInput" type="number" min="0" step="50" value="1800"></label>
+          </div>
+          <label>Roof area for solar (sq ft) <input id="roofInput" type="number" min="0" step="10" value="450"></label>
+          <button id="saveScenario" class="btn primary" type="button">Save scenario</button>
+        </aside>
+        <div class="app-panel results">
+          <div class="result-header"><div><p class="eyebrow">AI estimate</p><h3 id="resultTitle">Ceiling fan</h3></div><span id="confidenceBadge">92% match</span></div>
+          <div class="metric-grid">
+            <div><small>Power</small><strong id="wattsOut">75 W</strong></div>
+            <div><small>Monthly cost</small><strong id="costOut">₹86</strong></div>
+            <div><small>Standby loss</small><strong id="standbyOut">₹23</strong></div>
+            <div><small>CO₂ / month</small><strong id="carbonOut">6 kg</strong></div>
+          </div>
+          <div class="recommendation" id="recommendationOut">Use natural ventilation when possible and turn the fan off when leaving the room.</div>
+          <div class="mini-dashboard">
+            <div><h4>Usage trend</h4><canvas id="usageChart" width="520" height="180" aria-label="Monthly usage chart"></canvas></div>
+            <div><h4>Appliance share</h4><canvas id="shareChart" width="240" height="180" aria-label="Appliance comparison chart"></canvas></div>
+          </div>
+        </div>
+        <div class="app-panel solar-card">
+          <h3>Solar advisor</h3>
+          <p id="solarOut">Recommended 3.6 kW rooftop system, estimated yearly generation of 5,400 kWh, and approximate payback in 4.8 years.</p>
+        </div>
+        <div class="app-panel history-card">
+          <div class="result-header"><h3>Saved scenarios</h3><button id="clearHistory" class="btn secondary" type="button">Clear</button></div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features section-pad">
+      <div class="center reveal"><p class="eyebrow">Product features</p><h2>Designed like a real energy intelligence platform.</h2></div>
+      <article class="feature reveal"><div class="laptop visual"><div class="screen"><div class="scan-box fan">Fan</div><div class="scan-box tv">TV</div><div class="scan-box fridge">Fridge</div></div></div><div><h3>AI Appliance Scanner</h3><p>Upload a picture of a fan, television, refrigerator, washing machine, laptop, or air conditioner and instantly receive estimated electricity consumption, monthly running costs, and practical recommendations.</p></div></article>
+      <article class="feature reverse reveal"><div class="plug visual"><span></span><span></span><span></span></div><div><h3>Standby Power Checker</h3><p>Many devices continue drawing electricity even while switched off. EcoLens AI helps identify hidden energy losses caused by appliances that stay plugged in.</p></div></article>
+      <article class="feature reveal"><div class="solar visual"><div class="sun"></div><div class="roof-panels"></div><ul><li>System size</li><li>Yearly savings</li><li>Payback period</li></ul></div><div><h3>Solar Advisor</h3><p>Estimate electricity generation, recommended system size, yearly savings, and the approximate payback period with clean, understandable guidance.</p></div></article>
+      <article class="feature reverse reveal"><div class="analytics visual"><div class="gauge">86</div><div class="bars"><i></i><i></i><i></i><i></i></div><div class="line-chart"></div></div><div><h3>Energy Dashboard</h3><p>Elegant charts reveal an Energy Score, monthly electricity trends, appliance comparisons, and estimated carbon emissions.</p></div></article>
+    </section>
+
+    <section id="dashboard" class="dashboard section-pad">
+      <div class="center reveal"><p class="eyebrow">Experience the dashboard</p><h2>Everything important, organised in one calm workspace.</h2></div>
+      <div class="desktop-mock reveal"><aside><b>EcoLens</b><span>Overview</span><span>Appliances</span><span>Solar</span><span>Reports</span></aside><div class="dash-main"><div class="kpis"><div><b>Energy Score</b><strong>86</strong></div><div><b>Monthly Cost</b><strong>₹1,420</strong></div><div><b>CO₂ Estimate</b><strong>42 kg</strong></div></div><div class="dash-grid"><div class="chart waves"></div><div class="chart donut"></div><div class="chart columns"></div></div></div></div>
+    </section>
+
+    <section class="sustainability section-pad">
+      <div class="stars" aria-hidden="true"></div><div class="section-copy reveal"><p class="eyebrow">Sustainability</p><h2>Small improvements become meaningful when they become habits.</h2><p>Every unnecessary unit of electricity consumed contributes to avoidable carbon emissions. EcoLens AI focuses on empowerment: clearer choices, lower waste, and visible progress over months and years.</p></div><div class="counters reveal"><div><strong data-count="1280">0</strong><span>kWh saved</span></div><div><strong data-count="9600">0</strong><span>₹ saved</span></div><div><strong data-count="910">0</strong><span>kg CO₂ reduced</span></div></div>
+    </section>
+
+    <section class="comparison section-pad"><div class="center reveal"><p class="eyebrow">Compare choices</p><h2>See the difference between old habits and smarter alternatives.</h2></div><div class="compare-card reveal"><div><h3>Incandescent bulb</h3><strong>60W</strong><p>Higher annual cost and heat waste.</p></div><input type="range" min="0" max="100" value="58" aria-label="Comparison slider"><div><h3>LED bulb</h3><strong>9W</strong><p>Lower consumption with similar brightness.</p></div></div></section>
+
+    <section id="team" class="team section-pad"><div class="center reveal"><p class="eyebrow">Meet the team</p><h2>Built by students with shared curiosity.</h2><p>EcoLens AI was created by a student team collaborating to make energy conservation easier to understand through technology.</p></div><div class="team-grid"></div></section>
+
+    <section class="story section-pad"><article class="reveal"><h2>Our Inspiration</h2><p>The project began after recognising that many people unknowingly waste electricity simply because they lack clear information about appliance energy usage. EcoLens AI bridges the gap between technology and everyday awareness through curiosity, learning, and practical solutions.</p></article><article class="reveal"><h2>Our Vision</h2><p>Our long-term ambition is to develop EcoLens AI into a smarter platform capable of integrating with smart homes, analysing electricity bills, providing real-time insights, and helping households make more informed energy decisions.</p></article></section>
+
+    <section class="testimonials section-pad"><div class="center reveal"><p class="eyebrow">Demonstration feedback</p><h2>Placeholder testimonials for presentation use.</h2></div><div class="quote-grid"><blockquote class="reveal">“A clear way to connect classroom innovation with real household decisions.”<cite>Teacher feedback placeholder</cite></blockquote><blockquote class="reveal">“The dashboard makes energy use feel understandable instead of technical.”<cite>Demo testimonial placeholder</cite></blockquote><blockquote class="reveal">“A thoughtful project focused on awareness, not unrealistic promises.”<cite>Mentor feedback placeholder</cite></blockquote></div></section>
+  </main>
+
+  <footer><div><a class="brand" href="#hero"><span class="brand-mark">◐</span> EcoLens AI</a><p>Every unit of electricity saved today helps build a more sustainable tomorrow. EcoLens AI was created with the belief that awareness is the first step towards meaningful change.</p></div><nav><a href="#why">Why</a><a href="#process">How it works</a><a href="#app">App</a><a href="#features">Features</a><a href="#team">Team</a></nav><p>Project by Avik Gupta, Keshav Osni, Vihan Ratogi, Shristi Bhagchandani, Sifat Kaur, and Yanshi Sharma. Social placeholders: Instagram • LinkedIn • GitHub</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
